@@ -1,0 +1,46 @@
+admin.admin_roles
+Contiene los roles del sistema, por ejemplo: Administrador, Supervisor y Operativo.
+admin.admin_permisos
+Contiene las acciones permitidas dentro del sistema, por ejemplo: crear inventarios, consultar, editar, cargar archivos o generar reportes.
+admin.admin_roles_permisos
+Relaciona cada rol con los permisos que puede utilizar.
+admin.admin_usuarios
+Contiene los usuarios del sistema, sus datos básicos, correo, contraseña cifrada y estado.
+admin.admin_usuarios_roles
+Relaciona cada usuario con uno o varios roles.
+inventario.inv_entidades_productoras
+Contiene la entidad principal que produce la documentación. En este caso debería incluir la ESAP.
+inventario.inv_periodos
+Contiene los periodos disponibles para clasificar los inventarios documentales.
+inventario.inv_tipos_objeto
+Contiene los tipos de objeto documental que aparecerán en la lista desplegable del formulario.
+inventario.inv_estados_inventario
+Contiene los estados posibles de un registro, por ejemplo: borrador, activo, validado o anulado.
+inventario.inv_tipos_formato
+Contiene los formatos especiales, por ejemplo: sonoro, audiovisual, fotográfico y microfilm.
+inventario.inv_tipos_soporte
+Contiene los tipos de soporte documental, por ejemplo: físico, electrónico u otros.
+inventario.inv_unidades_administrativas
+Contiene las unidades administrativas de la entidad, con su código, nombre y entidad productora asociada.
+inventario.inv_oficinas_productoras
+Contiene las oficinas productoras y la unidad administrativa a la que pertenecen.
+inventario.inv_niveles_ccdu
+Contiene los niveles jerárquicos usados en el CCDU, por ejemplo: sección, subsección, serie o subserie.
+inventario.inv_ccdu
+Contiene la estructura del Cuadro de Clasificación Documental, con códigos, nombres y relaciones jerárquicas.
+inventario.inv_series
+Contiene las series documentales, con su código, nombre, descripción y estado.
+inventario.inv_subseries
+Contiene las subseries documentales y la serie a la que pertenece cada una.
+inventario.inv_series_ccdu
+Relaciona las series documentales con los registros del CCDU.
+inventario.inv_tipos_vigencia
+Contiene los tipos de vigencia que maneje la entidad, según las reglas del negocio.
+inventario.inv_vigencias
+Contiene las vigencias concretas, con código, nombre, fechas y tipo de vigencia.
+inventario.inv_tvd
+Debería contener las cabeceras o versiones de las Tablas de Valoración Documental, con código, nombre, periodo y estado.
+inventario.inv_trd
+Debería contener las cabeceras o versiones de las Tablas de Retención Documental, con código, nombre, periodo y estado.
+inventario.inv_periodo_dependencia
+Relaciona un periodo con las unidades administrativas y oficinas que deben estar disponibles en ese periodo.
