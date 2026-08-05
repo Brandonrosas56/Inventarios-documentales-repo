@@ -1,0 +1,151 @@
+<div class="page-header section-container">
+  <div>
+    <h2>Usuarios</h2>
+    <p>
+      Administra usuarios y roles del sistema.
+    </p>
+  </div>
+
+  <button class="btn btn-primary" type="button" (click)="irACrearUsuario()">
+    Crear usuario
+  </button>
+</div>
+
+<div *ngIf="mensajeError" class="error-message section-container">
+  {{ mensajeError }}
+</div>
+
+<section class="summary-grid section-container">
+  <article class="card summary-card">
+    <span>Total usuarios</span>
+    <strong>{{ totalUsuarios }}</strong>
+  </article>
+
+  <article class="card summary-card success">
+    <span>Activos</span>
+    <strong>{{ usuariosActivos }}</strong>
+  </article>
+
+  <article class="card summary-card danger">
+    <span>Inactivos</span>
+    <strong>{{ usuariosInactivos }}</strong>
+  </article>
+
+  <article class="card summary-card">
+    <span>Roles registrados</span>
+    <strong>{{ totalRoles }}</strong>
+  </article>
+</section>
+
+<section class="card filters-card section-container">
+  <div class="card-title">
+    <div>
+      <h3>Filtros de usuario</h3>
+      <p>Busca usuarios por nombre, correo, rol o estado.</p>
+    </div>
+  </div>
+
+  <div class="filters-grid">
+    <label class="field">
+      <span>Buscar usuario</span>
+      <input
+        type="text"
+        [(ngModel)]="textoBusqueda"
+        placeholder="Nombre o correo institucional"
+      />
+    </label>
+
+    <label class="field">
+      <span>Rol</span>
+      <select [(ngModel)]="filtroRolId">
+        <option [ngValue]="null">Todos los roles</option>
+        <option *ngFor="let rol of roles" [ngValue]="rol.id">{{ rol.nombre }}</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Estado</span>
+      <select [(ngModel)]="filtroEstado">
+        <option value="">Todos</option>
+        <option value="activo">Activo</option>
+        <option value="inactivo">Inactivo</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn btn-secondary" type="button" (click)="limpiarFiltros()">
+      Limpiar filtros
+    </button>
+
+    <button class="btn btn-primary" type="button" (click)="buscarUsuarios()">
+      Buscar usuarios
+    </button>
+  </div>
+</section>
+
+<section class="card table-card section-container">
+  <div class="card-title">
+    <div>
+      <h3>Listado de usuarios</h3>
+      <p>Usuarios registrados en el sistema.</p>
+    </div>
+
+    <span class="badge">{{ usuariosFiltrados.length }} usuarios</span>
+  </div>
+
+  <div *ngIf="usuariosFiltrados.length === 0" class="empty-state">
+    No hay usuarios para mostrar.
+  </div>
+
+  <div class="table-wrapper" *ngIf="usuariosFiltrados.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let usuario of usuariosFiltrados">
+          <td>{{ usuario.nombre_completo }}</td>
+          <td>{{ usuario.correo }}</td>
+          <td>
+            <span class="badge" [ngClass]="obtenerClaseRol(usuario.rol?.codigo)">
+              {{ usuario.rol?.nombre ?? 'Sin rol' }}
+            </span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="obtenerClaseEstado(usuario.activo)">
+              {{ usuario.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <div class="row-actions">
+              <button
+                class="btn btn-outline btn-small"
+                type="button"
+                (click)="irAEditar(usuario)"
+                title="Editar usuario"
+              >
+                ✎ Editar
+              </button>
+
+              <button
+                class="btn btn-outline btn-small"
+                type="button"
+                (click)="cambiarEstado(usuario)"
+              >
+                {{ usuario.activo ? 'Desactivar' : 'Activar' }}
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

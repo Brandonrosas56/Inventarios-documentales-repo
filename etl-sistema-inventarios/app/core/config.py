@@ -3,9 +3,8 @@ from pathlib import Path
 
 
 class Settings:
-    STORAGE_PATH: Path = Path(
-        os.getenv("STORAGE_PATH", "/storage")
-    )
+    STORAGE_PATH: Path = Path(os.getenv("STORAGE_PATH", "/storage"))
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "")
 
     @property
     def STORAGE_IN(self) -> Path:
@@ -17,7 +16,7 @@ class Settings:
 
     @property
     def STORAGE_ERRORS(self) -> Path:
-        return self.STORAGE_PATH / "errors"
+        return self.STORAGE_PATH / "errores"
 
 
 # ==================================================

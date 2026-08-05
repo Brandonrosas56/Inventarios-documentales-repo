@@ -1,0 +1,47 @@
+<div class="login-page">
+  <section class="login-card">
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <h1>FUID</h1>
+      <p>Inventarios Documentales</p>
+    </div>
+
+    <div class="login-content">
+      <h2>Bienvenido</h2>
+
+      <form class="login-form" (ngSubmit)="ingresar()">
+        <div class="field">
+          <label>Usuario</label>
+          <input
+            type="text"
+            name="correo"
+            [(ngModel)]="correo"
+            placeholder="Ingrese su usuario"
+          />
+        </div>
+
+        <div class="field">
+          <label>Contraseña</label>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Ingrese su contraseña"
+          />
+        </div>
+
+        <p class="error-message" *ngIf="error">{{ error }}</p>
+
+        <button
+          class="btn btn-primary login-button"
+          type="submit"
+          [disabled]="cargando"
+        >
+          {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+        </button>
+      </form>
+    </div>
+
+    <footer>Sistema de Inventarios Documentales</footer>
+  </section>
+</div>

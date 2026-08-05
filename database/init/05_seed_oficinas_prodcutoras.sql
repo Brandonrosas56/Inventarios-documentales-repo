@@ -1,0 +1,74 @@
+-- =============================================================
+-- SEED OFICINAS PRODUCTORAS
+-- Portado al modelo nuevo (tabla oficina_productora)
+-- =============================================================
+
+BEGIN;
+
+INSERT INTO oficina_productora (unidad_administrativa_id, codigo, nombre, habilitado)
+SELECT ua.id, datos.codigo_oficina, datos.nombre, TRUE
+FROM (VALUES
+    ('100', '100', 'DIRECCIÓN'),
+    ('350', '450', 'INSTITUTO DE ADMINISTRACION GENERAL'),
+    ('350', '600', 'INSTITUTO ADMINISTRACION SOCIAL'),
+    ('100', '800', 'SECRETARIA ADMINISTRATIVA'),
+    ('800', '810', 'SECCION DE SERVICIOS ADMINISTRATIVOS'),
+    ('800', '820', 'SECCION DE SERVICIOS GENERALES'),
+    ('800', '830', 'SECCION DE DOCUMENTACION Y BIBLIOTECA'),
+    ('100', '900', 'SECRETARIA TECNICA'),
+    ('300', '310', 'FACULTAD CIENCIAS POLITICAS Y ADMINISTRATIVAS'),
+    ('300', '320', 'INSTITUTO DE ADMINISTRACION GENERAL'),
+    ('400', '410', 'INSTITUTO DE ADMINISTRACION SOCIAL'),
+    ('400', '420', 'INSTITUTO DE PLANEACION'),
+    ('500', '510', 'CENTRO DE INVESTIGACIONES'),
+    ('100', '600', 'SECRETARIA ACADÉMICA'),
+    ('100', '300', 'SECRETARIA ACADEMICA'),
+    ('300', '330', 'SECCIÓN DE DOCUMENTACIÓN Y PUBLICACIONES'),
+    ('500', '520', 'ADIESTRAMIENTO'),
+    ('100', '200', 'SECRETARIA GENERAL'),
+    ('100', '400', 'SUBDIRECCION DE ADIESTRAMIENTO'),
+    ('100', '110', 'OFICINA DE PLANEACIÓN'),
+    ('200', '210', 'OFICINA ASESORA JURIDICA'),
+    ('400', '730', 'REGIONALES'),
+    ('811', '811-1', 'GRUPO DE ALMACEN Y SUMINISTROS'),
+    ('822', '822-1', 'GRUPO DE PRESUPUESTO'),
+    ('822', '822-2', 'GRUPO DE CONTABILIDAD'),
+    ('100', '500', 'SUBDIRECCION CENTRO DE INVESTIGACIONES'),
+    ('100', '700', 'SUBDIRRECION DE POSTGRADO'),
+    ('100', '730', 'DIRECCIONES REGIONALES'),
+    ('730', '730.01', 'REGIONAL ANTIOQUIA'),
+    ('730', '730.02', 'REGIONAL ATLÁNTICO'),
+    ('730', '730.03', 'REGIONAL CUNDINAMARCA'),
+    ('730', '730.05', 'REGIONAL SANTANDER'),
+    ('730', '730.06', 'REGIONAL VALLE'),
+    ('730', '730.12', 'REGIONAL NARIÑO'),
+    ('730', '730.14', 'REGIONAL TOLIMA'),
+    ('100', '120', 'INSTITUTO DE ESTUDIOS INTERNACIONALES'),
+    ('100', '130', 'OFICINA DE PLANEACION'),
+    ('100', '140', 'OFICINA DE SISTEMAS'),
+    ('100', '150', 'OFICINA ASESORA JURIDICA'),
+    ('200', '220', 'CENTRO DE BIBLIOTECA Y DOCUMENTACIÓN'),
+    ('200', '250', 'CENTRO DE BIENESTAR SOCIAL Y UNIVERSITARIO'),
+    ('700', '710', 'DEPARTAMENTO DE CAPACITACION'),
+    ('700', '720', 'DEPARTAMENTO DE ESTUDIOS SUPERIORES'),
+    ('700', '730', 'DIRECCIONES REGIONALES'),
+    ('730', '730.04', 'DIRECCIÓN REGIONAL RISARALDA'),
+    ('730', '730.07', 'DIRECCIÓN REGIONAL BOLIVAR'),
+    ('730', '730.08', 'DIRECCIÓN REGIONAL BOYACA'),
+    ('730', '730.09', 'DIRECCIÓN REGIONAL CALDAS'),
+    ('730', '730.1', 'DIRECCIÓN REGIONAL CAUCA'),
+    ('730', '730.11', 'DIRECCIÓN REGIONAL META'),
+    ('730', '730.13', 'DIRECCIÓN REGIONAL NORTE DE SANTANDER'),
+    ('830', '831', 'SECCIÓN DE PRESUPUESTO'),
+    ('830', '832', 'SECCIÓN DE CONTABILIDAD'),
+    ('830', '833', 'SECCIÓN DE TESORERÍA')
+) AS datos(codigo_unidad, codigo_oficina, nombre)
+INNER JOIN unidad_administrativa ua
+    ON ua.codigo = datos.codigo_unidad
+INNER JOIN entidad_productora ep
+    ON ep.id = ua.entidad_id AND ep.codigo = 'ESAP'
+ON CONFLICT (unidad_administrativa_id, codigo) DO UPDATE SET
+    nombre = EXCLUDED.nombre,
+    habilitado = EXCLUDED.habilitado;
+
+COMMIT;

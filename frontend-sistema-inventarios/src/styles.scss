@@ -1,0 +1,251 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --font-main: Inter, Arial, sans-serif;
+
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-secondary: #f1f5f9;
+  --color-secondary-text: #334155;
+  --color-dark: #0f172a;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #f59e0b;
+
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-page-bg: #f3f4f6;
+  --color-soft-bg: #f8fafc;
+  --color-disabled: #cbd5e1;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-primary: 0 12px 24px rgba(37, 99, 235, 0.2);
+
+  --transition-fast: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* =========================
+   Layout helpers
+========================= */
+
+.section-container {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+/* =========================
+   Cards
+========================= */
+
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+}
+
+/* =========================
+   Badges
+========================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: #eff6ff;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badge-success {
+  background: #dcfce7;
+  color: var(--color-success);
+}
+
+.badge-danger {
+  background: #fee2e2;
+  color: var(--color-danger);
+}
+
+.badge-warning {
+  background: #fef3c7;
+  color: var(--color-warning);
+}
+
+.badge-dark {
+  background: var(--color-dark);
+  color: #ffffff;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  background: var(--color-disabled);
+  color: #ffffff;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-dark)
+  );
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-secondary {
+  color: var(--color-secondary-text);
+  background: var(--color-secondary);
+}
+
+.btn-dark {
+  color: #ffffff;
+  background: var(--color-dark);
+}
+
+.btn-success {
+  color: #ffffff;
+  background: var(--color-success);
+}
+
+.btn-danger {
+  color: #ffffff;
+  background: var(--color-danger);
+}
+
+.btn-warning {
+  color: #ffffff;
+  background: var(--color-warning);
+}
+
+.btn-outline {
+  color: var(--color-secondary-text);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* =========================
+   Tables
+========================= */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  font-size: 14px;
+}
+
+.table th {
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  background: var(--color-soft-bg);
+  font-size: 12px;
+}
+
+.table td {
+  border-top: 1px solid var(--color-border);
+  color: #374151;
+}
+
+/* =========================
+   Empty states
+========================= */
+
+.empty-state {
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--color-soft-bg);
+  color: #64748b;
+  text-align: center;
+}

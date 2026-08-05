@@ -1,0 +1,155 @@
+<div class="page-header section-container">
+  <div>
+    <h2>Consultas</h2>
+    <p>
+      Busca, filtra y revisa los registros FUID cargados o creados manualmente.
+    </p>
+  </div>
+
+  <span class="badge">Inventario documental</span>
+</div>
+
+<section class="summary-grid section-container">
+  <article class="card summary-card">
+    <span>Total registros</span>
+    <strong>{{ totalRegistros }}</strong>
+  </article>
+
+  <article class="card summary-card warning">
+    <span>Pendientes</span>
+    <strong>{{ pendientes }}</strong>
+  </article>
+
+  <article class="card summary-card success">
+    <span>Validados</span>
+    <strong>{{ validados }}</strong>
+  </article>
+
+  <article class="card summary-card danger">
+    <span>Rechazados</span>
+    <strong>{{ rechazados }}</strong>
+  </article>
+</section>
+
+<section class="card filters-card section-container">
+  <div class="card-title">
+    <div>
+      <h3>Filtros de búsqueda</h3>
+      <p>Completa uno o varios campos para consultar registros.</p>
+    </div>
+  </div>
+
+  <div class="filters-grid">
+    <label class="field">
+      <span>Buscar por palabra clave</span>
+      <input type="text" placeholder="Código, asunto, serie o subserie" />
+    </label>
+
+    <label class="field">
+      <span>Estado</span>
+      <select>
+        <option value="">Todos</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="validado">Validado</option>
+        <option value="rechazado">Rechazado</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Soporte</span>
+      <select>
+        <option value="">Todos</option>
+        <option value="fisico">Físico</option>
+        <option value="electronico">Electrónico</option>
+        <option value="mixto">Físico / Electrónico</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Serie documental</span>
+      <select>
+        <option value="">Todas las series</option>
+        <option value="contratos">Contratos</option>
+        <option value="actas">Actas</option>
+        <option value="historias">Historias laborales</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Fecha inicial</span>
+      <input type="date" />
+    </label>
+
+    <label class="field">
+      <span>Fecha final</span>
+      <input type="date" />
+    </label>
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn btn-secondary" type="button" (click)="limpiarFiltros()">
+      Limpiar filtros
+    </button>
+
+    <button class="btn btn-primary" type="button" (click)="buscar()">
+      Buscar registros
+    </button>
+  </div>
+</section>
+
+<section class="card table-card section-container">
+  <div class="card-title">
+    <div>
+      <h3>Resultados de consulta</h3>
+      <p>Listado preliminar de registros encontrados.</p>
+    </div>
+
+    <span class="badge">{{ totalRegistros }} registros</span>
+  </div>
+
+  <div *ngIf="registros.length === 0" class="empty-state">
+    No hay registros para mostrar.
+  </div>
+
+  <div class="table-wrapper" *ngIf="registros.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>N° orden</th>
+          <th>Código</th>
+          <th>Serie</th>
+          <th>Subserie</th>
+          <th>Asunto</th>
+          <th>Soporte</th>
+          <th>Estado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let registro of registros">
+          <td>{{ registro.numeroOrden }}</td>
+          <td>{{ registro.codigo }}</td>
+          <td>{{ registro.serie }}</td>
+          <td>{{ registro.subserie }}</td>
+          <td>{{ registro.asunto }}</td>
+          <td>{{ registro.soporte }}</td>
+          <td>
+            <span class="badge" [ngClass]="obtenerClaseEstado(registro.estado)">
+              {{ registro.estado }}
+            </span>
+          </td>
+          <td>
+            <button
+              class="btn btn-outline btn-small"
+              type="button"
+              (click)="verDetalle(registro)"
+            >
+              Ver
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

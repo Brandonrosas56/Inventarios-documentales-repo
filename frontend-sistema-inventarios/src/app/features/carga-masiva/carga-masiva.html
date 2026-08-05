@@ -1,0 +1,143 @@
+<div class="page-header section-container">
+  <div>
+    <h2>Carga masiva de inventarios documentales</h2>
+    <p>
+      Sube el archivo Excel con los registros FUID para validación y procesamiento.
+    </p>
+  </div>
+</div>
+
+<section class="content-grid section-container">
+  <article class="card">
+    <div class="card-title">
+      <h3>Cargar archivo</h3>
+    </div>
+
+    <label class="upload-box">
+      <input
+        type="file"
+        accept=".xlsx,.xls"
+        [disabled]="cargando"
+        (change)="seleccionarArchivo($event)"
+      />
+
+      <div class="upload-icon">↑</div>
+
+      <strong>
+        {{ nombreArchivo }}
+      </strong>
+
+      <small>Formatos permitidos: .xlsx, .xls</small>
+    </label>
+
+    <div class="actions">
+      <button
+        class="btn btn-primary btn-full"
+        type="button"
+        [disabled]="!archivoSeleccionado || cargando"
+        (click)="cargarArchivo()"
+      >
+        {{ cargando ? 'Cargando...' : 'Cargar archivo' }}
+      </button>
+
+      <button
+        class="btn btn-secondary"
+        type="button"
+        [disabled]="cargando"
+        (click)="limpiar()"
+      >
+        Limpiar
+      </button>
+    </div>
+
+    <div *ngIf="mensajeError" class="error-message">
+      {{ mensajeError }}
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-title">
+      <h3>Resumen de procesamiento</h3>
+      <span class="badge">{{ resumen.estado }}</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-item">
+        <strong>{{ resumen.total }}</strong>
+        <span>Total registros</span>
+      </div>
+
+      <div class="summary-item success">
+        <strong>{{ resumen.correctos }}</strong>
+        <span>Correctos</span>
+      </div>
+
+      <div class="summary-item danger">
+        <strong>{{ resumen.errores }}</strong>
+        <span>Con error</span>
+      </div>
+    </div>
+
+    <button
+      class="btn btn-dark download-action"
+      type="button"
+      [disabled]="!puedeDescargarResumen"
+      (click)="descargarResumen()"
+    >
+      Descargar resumen
+    </button>
+  </article>
+</section>
+
+<section class="card table-card section-container">
+  <div class="card-title">
+    <h3>Errores detectados</h3>
+    <span class="badge">{{ resumen.errores }} registros</span>
+  </div>
+
+  <div *ngIf="!tieneErrores" class="empty-state">
+    No hay errores para mostrar todavía.
+  </div>
+
+  <table class="table" *ngIf="tieneErrores">
+    <thead>
+      <tr>
+        <th>Fila</th>
+        <th>Columna</th>
+        <th>Valor recibido</th>
+        <th>Mensaje</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let error of errores">
+        <td>{{ error.fila }}</td>
+        <td>{{ error.columna }}</td>
+        <td>{{ error.valor }}</td>
+        <td>{{ error.mensaje }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="paginacion" *ngIf="tieneErrores && totalPaginas > 1">
+    <button
+      class="btn btn-secondary"
+      type="button"
+      [disabled]="!puedeIrAnterior"
+      (click)="paginaAnterior()"
+    >
+      Anterior
+    </button>
+
+    <span>Página {{ paginaActual }} de {{ totalPaginas }}</span>
+
+    <button
+      class="btn btn-secondary"
+      type="button"
+      [disabled]="!puedeIrSiguiente"
+      (click)="paginaSiguiente()"
+    >
+      Siguiente
+    </button>
+  </div>
+</section>

@@ -3,104 +3,104 @@ from datetime import datetime
 
 CAMPOS_FUID = {
 
-    "NO. ORD.": {
+    "numero_orden": {
         "tipo": "INTEGER",
         "obligatorio": True,
     },
 
-    "UNIDAD ADMINISTRATIVA": {
+    "unidad_administrativa": {
         "tipo": "VARCHAR",
         "longitud": 128,
         "obligatorio": True,
     },
 
-    "OFICINA PRODUCTORA": {
+    "oficina_productora": {
         "tipo": "VARCHAR",
         "longitud": 128,
         "obligatorio": False,
     },
 
-    "CODIGO": {
+    "codigo": {
         "tipo": "VARCHAR",
         "longitud": 128,
         "obligatorio": False,
     },
 
-    "SERIE": {
+    "serie": {
         "tipo": "VARCHAR",
         "longitud": 128,
         "obligatorio": False,
     },
 
-    "SUBSERIE": {
+    "subserie": {
         "tipo": "VARCHAR",
         "longitud": 128,
         "obligatorio": False,
     },
 
-    "ASUNTO": {
+    "asunto": {
         "tipo": "VARCHAR",
         "longitud": 128,
         "obligatorio": False,
     },
 
-    "DESCRIPTOR DE IDENTIFICACIÓN": {
+    "descriptor": {
         "tipo": "VARCHAR",
         "longitud": 1024,
         "obligatorio": False,
     },
 
-    "FECHA INICIAL": {
+    "fecha_inicial": {
         "tipo": "DATE",
-        "obligatorio": False,
+        "obligatorio": True,
     },
 
-    "FECHA FINAL": {
+    "fecha_final": {
         "tipo": "DATE",
-        "obligatorio": False,
+        "obligatorio": True,
     },
 
-    "SOPORTE": {
+    "soporte": {
         "tipo": "VARCHAR",
         "longitud": 128,
-        "obligatorio": False,
+        "obligatorio": True,
     },
 
-    "CAJA": {
+    "caja": {
         "tipo": "INTEGER",
         "obligatorio": False,
     },
 
-    "CARPETA": {
+    "carpeta": {
         "tipo": "INTEGER",
         "obligatorio": False,
     },
 
-    "TOMO / LIBRO": {
+    "tomo_libro": {
         "tipo": "VARCHAR",
         "longitud": 16,
         "obligatorio": False,
     },
 
-    "NO. DE FOLIOS": {
+    "numero_folios": {
         "tipo": "VARCHAR",
         "longitud": 16,
         "obligatorio": False,
     },
 
-    "OTRO / TIPO OTRO / CANTIDAD": {
+    "otro": {
         "tipo": "VARCHAR",
         "longitud": 16,
         "obligatorio": False,
     },
 
-    "CONSECUTIVO DE BODEGA": {
+    "consecutivo_bodega": {
         "tipo": "INTEGER",
         "longitud": 16,
         "obligatorio": False,
     },
 
-    "NOTAS / OBSERVACIONES": {
+    "observaciones": {
         "tipo": "VARCHAR",
         "longitud": 1024,
         "obligatorio": False,
@@ -109,156 +109,80 @@ CAMPOS_FUID = {
 
 
 def validar_obligatorio(campo, valor, regla):
-
-    if regla["obligatorio"] and (
-        valor is None or str(valor).strip() == ""
-    ):
+    if regla["obligatorio"] and (valor is None or str(valor).strip() == ""):
         return f"El campo {campo} es obligatorio."
-
     return None
 
 
-
 def validar_tipo(campo, valor, regla):
-
     if valor is None:
         return None
 
-
     tipo = regla["tipo"]
 
-
     if tipo == "INTEGER":
-
         if isinstance(valor, bool):
             return f"El campo {campo} debe ser entero."
 
         if not isinstance(valor, int):
-
             try:
                 int(valor)
-
             except Exception:
                 return f"El campo {campo} debe ser entero."
 
-
     if tipo == "DATE":
-
         if isinstance(valor, datetime):
             return None
 
-
         if isinstance(valor, str):
-
-            formatos = [
-                "%Y-%m-%d",
-                "%Y%m%d",
-                "%d/%m/%Y",
-            ]
+            formatos = ["%Y-%m-%d", "%Y%m%d", "%d/%m/%Y"]
 
             for formato in formatos:
-
                 try:
                     datetime.strptime(valor, formato)
                     return None
-
                 except Exception:
                     pass
 
-
             return f"El campo {campo} no tiene formato de fecha válido."
-
 
     return None
 
 
-
 def validar_longitud(campo, valor, regla):
-
     if valor is None:
         return None
 
-
     longitud = regla.get("longitud")
-
 
     if not longitud:
         return None
 
-
     if len(str(valor)) > longitud:
-        return (
-            f"El campo {campo} supera "
-            f"la longitud máxima permitida ({longitud})."
-        )
-
+        return f"El campo {campo} supera la longitud máxima permitida ({longitud})."
 
     return None
 
 
-
 def validar_registro_fuid(registro: dict) -> dict:
-
     errores = []
-
-
-    datos = registro.get(
-        "datos",
-        {}
-    )
-
+    datos = registro.get("datos", {})
 
     for campo, regla in CAMPOS_FUID.items():
-
         valor = datos.get(campo)
 
-
-        error = validar_obligatorio(
-            campo,
-            valor,
-            regla
-        )
-
+        error = validar_obligatorio(campo, valor, regla)
         if error:
-            errores.append(
-                {
-                    "campo": campo,
-                    "mensaje": error,
-                }
-            )
-
+            errores.append({"campo": campo, "mensaje": error, "valor": valor})
             continue
 
-
-        error = validar_tipo(
-            campo,
-            valor,
-            regla
-        )
-
+        error = validar_tipo(campo, valor, regla)
         if error:
-            errores.append(
-                {
-                    "campo": campo,
-                    "mensaje": error,
-                }
-            )
+            errores.append({"campo": campo, "mensaje": error, "valor": valor})
 
-
-        error = validar_longitud(
-            campo,
-            valor,
-            regla
-        )
-
+        error = validar_longitud(campo, valor, regla)
         if error:
-            errores.append(
-                {
-                    "campo": campo,
-                    "mensaje": error,
-                }
-            )
-
+            errores.append({"campo": campo, "mensaje": error, "valor": valor})
 
     return {
         "ok": len(errores) == 0,

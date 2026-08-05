@@ -1,0 +1,135 @@
+<div class="page-header section-container">
+  <div>
+    <h2>Reportes</h2>
+    <p>
+      Genera reportes del inventario documental según estado, soporte, fechas o dependencia.
+    </p>
+  </div>
+
+  <span class="badge">Exportación</span>
+</div>
+
+<section class="summary-grid section-container">
+  <article class="card summary-card">
+    <span>Total registros</span>
+    <strong>{{ resumen.totalRegistros }}</strong>
+  </article>
+
+  <article class="card summary-card warning">
+    <span>Pendientes</span>
+    <strong>{{ resumen.pendientes }}</strong>
+  </article>
+
+  <article class="card summary-card success">
+    <span>Validados</span>
+    <strong>{{ resumen.validados }}</strong>
+  </article>
+
+  <article class="card summary-card danger">
+    <span>Rechazados</span>
+    <strong>{{ resumen.rechazados }}</strong>
+  </article>
+</section>
+
+<section class="card filters-card section-container">
+  <div class="card-title">
+    <div>
+      <h3>Parámetros del reporte</h3>
+      <p>Selecciona los filtros que se aplicarán al reporte.</p>
+    </div>
+  </div>
+
+  <div class="filters-grid">
+    <label class="field">
+      <span>Tipo de reporte</span>
+      <select>
+        <option value="">Selecciona un tipo</option>
+        <option value="general">Inventario general</option>
+        <option value="estado">Por estado</option>
+        <option value="soporte">Por soporte</option>
+        <option value="dependencia">Por dependencia</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Estado</span>
+      <select>
+        <option value="">Todos</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="validado">Validado</option>
+        <option value="rechazado">Rechazado</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Soporte</span>
+      <select>
+        <option value="">Todos</option>
+        <option value="fisico">Físico</option>
+        <option value="electronico">Electrónico</option>
+        <option value="mixto">Físico / Electrónico</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Dependencia</span>
+      <select>
+        <option value="">Todas las dependencias</option>
+        <option value="gestion-documental">Gestión documental</option>
+        <option value="archivo-central">Archivo central</option>
+        <option value="administrativa">Administrativa</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Fecha inicial</span>
+      <input type="date" />
+    </label>
+
+    <label class="field">
+      <span>Fecha final</span>
+      <input type="date" />
+    </label>
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn btn-secondary" type="button" (click)="limpiarFiltros()">
+      Limpiar filtros
+    </button>
+
+    <button class="btn btn-dark" type="button" (click)="exportarPdf()">
+      Exportar PDF
+    </button>
+
+    <button class="btn btn-primary" type="button" (click)="exportarExcel()">
+      Exportar Excel
+    </button>
+  </div>
+</section>
+
+<section class="reports-grid section-container">
+  <article class="card report-card" *ngFor="let reporte of reportes">
+    <div class="report-card-header">
+      <span class="badge" [ngClass]="obtenerClaseEstado(reporte.estado)">
+        {{ reporte.estado }}
+      </span>
+    </div>
+
+    <h3>{{ reporte.nombre }}</h3>
+
+    <p>{{ reporte.descripcion }}</p>
+
+    <div class="report-meta">
+      <span>Tipo</span>
+      <strong>{{ reporte.tipo }}</strong>
+    </div>
+
+    <button
+      class="btn btn-outline btn-full"
+      type="button"
+      (click)="generarReporte(reporte)"
+    >
+      Generar reporte
+    </button>
+  </article>
+</section>

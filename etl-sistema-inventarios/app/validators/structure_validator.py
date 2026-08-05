@@ -48,7 +48,6 @@ def validar_estructura_basica(archivo: Path) -> dict:
                 "mensaje": "El archivo no contiene hojas.",
             }
 
-        # El FUID trabaja con la primera hoja
         nombre_hoja = workbook.sheetnames[0]
         sheet = workbook[nombre_hoja]
 
@@ -61,7 +60,7 @@ def validar_estructura_basica(archivo: Path) -> dict:
         if filas_con_datos == 0:
             return {
                 "ok": False,
-                "mensaje": f"La hoja '{nombre_hoja}' no contiene registros desde la fila 13.",
+                "mensaje": f"La hoja '{nombre_hoja}' no contiene registros de datos.",
             }
 
         return {

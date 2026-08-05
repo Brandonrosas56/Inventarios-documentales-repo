@@ -1,0 +1,83 @@
+<div class="page-header section-container">
+  <div>
+    <h2>Editar usuario</h2>
+    <p>
+      Actualiza los datos y el rol del usuario.
+    </p>
+  </div>
+</div>
+
+<div *ngIf="cargandoDatos" class="empty-state section-container">
+  Cargando información del usuario...
+</div>
+
+<section class="card form-card section-container" *ngIf="!cargandoDatos">
+  <div class="card-title">
+    <h3>Datos del usuario</h3>
+  </div>
+
+  <form (ngSubmit)="guardar()">
+    <div class="form-grid">
+      <label class="field">
+        <span>Nombre completo *</span>
+        <input type="text" [(ngModel)]="nombreCompleto" name="nombreCompleto" required />
+      </label>
+
+      <label class="field">
+        <span>Correo institucional *</span>
+        <input type="email" [(ngModel)]="correo" name="correo" required />
+      </label>
+
+      <label class="field">
+        <span>Rol *</span>
+        <select [(ngModel)]="rolId" name="rolId" required>
+          <option [ngValue]="null">Selecciona un rol</option>
+          <option *ngFor="let rol of roles" [ngValue]="rol.id">{{ rol.nombre }}</option>
+        </select>
+      </label>
+
+      <label class="field" *ngIf="requiereOficina">
+        <span>Oficina productora *</span>
+        <select [(ngModel)]="oficinaId" name="oficinaId" required>
+          <option [ngValue]="null">Selecciona una oficina</option>
+          <option *ngFor="let oficina of oficinas" [ngValue]="oficina.id">{{ oficina.nombre }}</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Cargo</span>
+        <input type="text" [(ngModel)]="cargo" name="cargo" />
+      </label>
+
+      <label class="field">
+        <span>Tipo de documento</span>
+        <select [(ngModel)]="tipoDocumento" name="tipoDocumento">
+          <option value="">Selecciona un tipo</option>
+          <option value="CC">Cédula de Ciudadanía</option>
+          <option value="CE">Cédula de Extranjería</option>
+          <option value="TI">Tarjeta de Identidad</option>
+          <option value="PA">Pasaporte</option>
+          <option value="PEP">Permiso Especial de Permanencia</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Número de documento</span>
+        <input type="text" [(ngModel)]="numeroDocumento" name="numeroDocumento" />
+      </label>
+    </div>
+
+    <p *ngIf="mensajeError" class="error-message">{{ mensajeError }}</p>
+    <p *ngIf="mensajeExito" class="success-message">{{ mensajeExito }}</p>
+
+    <div class="form-actions">
+      <button class="btn btn-secondary" type="button" (click)="cancelar()">
+        Cancelar
+      </button>
+
+      <button class="btn btn-primary" type="submit" [disabled]="cargando">
+        {{ cargando ? 'Guardando...' : 'Guardar cambios' }}
+      </button>
+    </div>
+  </form>
+</section>

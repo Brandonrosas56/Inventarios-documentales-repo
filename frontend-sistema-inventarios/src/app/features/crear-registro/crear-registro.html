@@ -1,0 +1,340 @@
+<div class="page-header section-container">
+  <div>
+    <h2>Crear registro FUID</h2>
+    <p>
+      Registra manualmente una unidad documental o expediente dentro del inventario.
+    </p>
+  </div>
+
+  <span class="badge">Registro individual</span>
+</div>
+
+<section class="record-layout section-container">
+  <form class="form-area">
+
+    <!-- ENCABEZADO DEL LOTE: se diligencia una sola vez para todas las unidades documentales del lote -->
+    <article class="card form-section">
+      <div class="section-title">
+        <div>
+          <h3>Encabezado del FUID</h3>
+          <p>Se diligencia una sola vez para todas las unidades del lote.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Periodo *</span>
+          <select [(ngModel)]="periodo" name="periodo" required (change)="cambiarPeriodo()">
+            <option value="">Selecciona un periodo</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Unidad administrativa *</span>
+          <select
+            [(ngModel)]="unidadAdministrativa"
+            name="unidadAdministrativa"
+            required
+            [disabled]="!periodo"
+            (change)="cambiarUnidadAdministrativa()"
+          >
+            <option value="">Selecciona una unidad</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Oficina productora *</span>
+          <select
+            [(ngModel)]="oficinaProductora"
+            name="oficinaProductora"
+            required
+            [disabled]="!unidadAdministrativa"
+          >
+            <option value="">Selecciona una oficina</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Objeto (tipo inventario) *</span>
+          <select [(ngModel)]="objeto" name="objeto" required>
+            <option value="">Selecciona un objeto</option>
+          </select>
+        </label>
+      </div>
+    </article>
+
+    <!-- UNIDAD DOCUMENTAL: varía por cada registro dentro del lote -->
+    <article class="card form-section">
+      <div class="section-title">
+        <div>
+          <h3>Unidad documental</h3>
+          <p>Clasificación e identificación del expediente.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Serie *</span>
+          <select [(ngModel)]="serie" name="serie" required (change)="cambiarSerie()">
+            <option value="">Selecciona una serie</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Subserie</span>
+          <select [(ngModel)]="subserie" name="subserie" [disabled]="!serie">
+            <option value="">Selecciona una subserie</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Código de la serie en el CCDU</span>
+          <select [(ngModel)]="codigoSerieCcdu" name="codigoSerieCcdu">
+            <option value="">Selecciona un código</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Nombre de la unidad documental *</span>
+          <input
+            type="text"
+            [(ngModel)]="nombreUnidadDocumental"
+            name="nombreUnidadDocumental"
+            maxlength="1024"
+            required
+            placeholder="Nombre de la unidad documental"
+          />
+        </label>
+
+        <label class="field">
+          <span>Identificación de la unidad documental</span>
+          <input
+            type="text"
+            [(ngModel)]="identificacionUnidadDocumental"
+            name="identificacionUnidadDocumental"
+            maxlength="128"
+            placeholder="Identificación de la unidad documental"
+          />
+        </label>
+
+        <label class="field">
+          <span>Fecha inicial *</span>
+          <input type="date" [(ngModel)]="fechaInicial" name="fechaInicial" required />
+        </label>
+
+        <label class="field">
+          <span>Fecha final *</span>
+          <input type="date" [(ngModel)]="fechaFinal" name="fechaFinal" required />
+        </label>
+
+        <label class="field field-wide">
+          <span>Descriptor de identificación</span>
+          <textarea
+            rows="3"
+            [(ngModel)]="descriptorIdentificacion"
+            name="descriptorIdentificacion"
+            maxlength="1024"
+            placeholder="Describe el contenido de la unidad documental"
+          ></textarea>
+        </label>
+      </div>
+    </article>
+
+    <!-- SOPORTE -->
+    <article class="card form-section">
+      <div class="section-title">
+        <div>
+          <h3>Soporte documental</h3>
+          <p>Selecciona el tipo de soporte asociado al registro.</p>
+        </div>
+      </div>
+
+      <div class="support-options">
+        <label class="check-card">
+          <input
+            type="checkbox"
+            [(ngModel)]="soporteFisico"
+            name="soporteFisico"
+            (change)="cambiarSoporteFisico()"
+          />
+          <div>
+            <strong>Físico</strong>
+            <span>Papel u otros formatos físicos.</span>
+          </div>
+        </label>
+
+        <label class="check-card">
+          <input
+            type="checkbox"
+            [(ngModel)]="soporteElectronico"
+            name="soporteElectronico"
+            (change)="cambiarSoporteElectronico()"
+          />
+          <div>
+            <strong>Electrónico</strong>
+            <span>Documentos digitales, ubicación y tamaño.</span>
+          </div>
+        </label>
+      </div>
+
+      <div *ngIf="soporteFisico" class="conditional-block">
+        <label class="field">
+          <span>Unidad de conservación *</span>
+          <select
+            [(ngModel)]="unidadConservacion"
+            name="unidadConservacion"
+            required
+            (change)="cambiarUnidadConservacion()"
+          >
+            <option value="">Selecciona una opción</option>
+            <option value="papel">Papel</option>
+            <option value="otros">Otros formatos físicos</option>
+          </select>
+        </label>
+      </div>
+    </article>
+
+    <!-- PAPEL -->
+    <article *ngIf="mostrarPapel" class="card form-section">
+      <div class="section-title">
+        <div>
+          <h3>Papel</h3>
+          <p>Información de caja, carpeta, tomo/libro y folios.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Caja</span>
+          <input type="text" [(ngModel)]="caja" name="caja" placeholder="Número de caja" />
+        </label>
+
+        <label class="field">
+          <span>Carpeta</span>
+          <input type="text" [(ngModel)]="carpeta" name="carpeta" placeholder="Número de carpeta" />
+        </label>
+
+        <label class="field">
+          <span>Tomo / libro</span>
+          <input type="text" [(ngModel)]="tomoLibro" name="tomoLibro" placeholder="Tomo o libro" />
+        </label>
+
+        <label class="field">
+          <span>Número de folios</span>
+          <input type="number" min="0" [(ngModel)]="numeroFolios" name="numeroFolios" placeholder="Cantidad" />
+        </label>
+      </div>
+    </article>
+
+    <!-- OTROS FORMATOS FÍSICOS -->
+    <article *ngIf="mostrarOtrosFormatos" class="card form-section">
+      <div class="section-title">
+        <div>
+          <h3>Otros formatos físicos</h3>
+          <p>Selecciona el formato especial asociado al registro.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Formato(s) especial(es) *</span>
+          <select [(ngModel)]="formatoEspecial" name="formatoEspecial" required>
+            <option value="">Selecciona un formato</option>
+            <option *ngFor="let formato of formatosEspeciales" [value]="formato.value">
+              {{ formato.label }}
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Cantidad *</span>
+          <input type="number" min="0" [(ngModel)]="cantidadFormatoEspecial" name="cantidadFormatoEspecial" required placeholder="Cantidad" />
+        </label>
+      </div>
+
+      <div *ngIf="formatoEspecial" class="format-alert">
+        Formato seleccionado: <strong>{{ formatoEspecial }}</strong>.
+        Se habilitarán los campos específicos de este formato.
+      </div>
+    </article>
+
+    <!-- ELECTRÓNICO -->
+    <article *ngIf="soporteElectronico" class="card form-section">
+      <div class="section-title">
+        <div>
+          <h3>Soporte electrónico</h3>
+          <p>Ubicación, cantidad y tamaño de los documentos electrónicos.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field field-wide">
+          <span>Ubicación electrónica</span>
+          <input type="text" [(ngModel)]="ubicacionElectronica" name="ubicacionElectronica" placeholder="Ruta, URL o ubicación del soporte electrónico" />
+        </label>
+
+        <label class="field">
+          <span>Cantidad de docs.</span>
+          <input type="number" min="0" [(ngModel)]="cantidadDocsElectronicos" name="cantidadDocsElectronicos" placeholder="Cantidad" />
+        </label>
+
+        <label class="field">
+          <span>Tamaño (MB)</span>
+          <input type="number" min="0" [(ngModel)]="tamanoDocsElectronicos" name="tamanoDocsElectronicos" placeholder="Tamaño en MB" />
+        </label>
+      </div>
+    </article>
+
+    <!-- OBSERVACIONES -->
+    <article class="card form-section">
+      <div class="section-title">
+        <div>
+          <h3>Observaciones</h3>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field field-wide">
+          <span>Observaciones</span>
+          <textarea rows="3" [(ngModel)]="observaciones" name="observaciones" maxlength="1024" placeholder="Notas u observaciones adicionales"></textarea>
+        </label>
+      </div>
+    </article>
+
+    <div class="form-actions">
+      <button class="btn btn-secondary" type="button" (click)="limpiarFormulario()">
+        Limpiar
+      </button>
+
+      <button class="btn btn-primary" type="button" (click)="guardarRegistro()">
+        Guardar registro
+      </button>
+    </div>
+  </form>
+
+  <aside class="summary-panel">
+    <article class="card summary-card">
+      <h3>Resumen</h3>
+
+      <div class="summary-row">
+        <span>Estado</span>
+        <strong>Pendiente</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Soporte</span>
+        <strong>{{ soporteSeleccionado }}</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Unidad conservación</span>
+        <strong>{{ unidadConservacion || 'No aplica' }}</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Formato especial</span>
+        <strong>{{ formatoEspecial || 'No aplica' }}</strong>
+      </div>
+    </article>
+  </aside>
+</section>

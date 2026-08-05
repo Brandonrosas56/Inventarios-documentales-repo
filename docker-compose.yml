@@ -25,10 +25,13 @@ services:
       - ./storage:/storage
     environment:
       - PYTHONUNBUFFERED=1
-      - DATABASE_URL=postgresql://inventarios_user:inventarios_pass@postgres:5432/inventarios_db
+      - DATABASE_URL=${DATABASE_URL}
       - STORAGE_PATH=/storage
+      - SECRET_KEY=${SECRET_KEY}
+      - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES}
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
 
   backend-etl:
@@ -40,23 +43,29 @@ services:
       - ./storage:/storage
     environment:
       - PYTHONUNBUFFERED=1
-      - DATABASE_URL=postgresql://inventarios_user:inventarios_pass@postgres:5432/inventarios_db
+      - DATABASE_URL=${DATABASE_URL}
       - STORAGE_PATH=/storage
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
 
   postgres:
     image: postgres:16-alpine
     environment:
-      - POSTGRES_DB=inventarios_db
-      - POSTGRES_USER=inventarios_user
-      - POSTGRES_PASSWORD=inventarios_pass
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
       - inventarios_postgres_data:/var/lib/postgresql/data
       - ./database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 
 volumes:
