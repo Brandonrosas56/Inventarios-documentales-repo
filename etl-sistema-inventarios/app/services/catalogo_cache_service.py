@@ -12,12 +12,6 @@ def _clave(texto: str | None) -> str:
 
 
 class CatalogoCache:
-    """
-    Evita repetir la misma consulta a la base miles de veces cuando
-    un archivo grande tiene muchas filas con la misma oficina/serie.
-    Se crea UNA VEZ por archivo procesado, no por fila.
-    """
-
     def __init__(self) -> None:
         self._oficinas: dict[str, object] = {}
         self._series: dict[str, object] = {}

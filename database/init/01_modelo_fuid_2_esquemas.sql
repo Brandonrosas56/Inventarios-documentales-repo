@@ -291,6 +291,15 @@ CREATE TABLE IF NOT EXISTS inventario (
     CONSTRAINT chk_inventario_vigencia_origen CHECK (vigencia_id IS NOT NULL OR origen = 'CARGA_MASIVA')
 );
 
+-- =============================================================
+-- Secuencia para numero_orden en la creacion individual (HU3).
+-- En una base nueva/vacia no hace falta setval: arranca en 1.
+-- Si en algun momento se migra un dato existente a este esquema,
+-- habria que hacer setval() por encima del maximo real.
+-- =============================================================
+
+CREATE SEQUENCE IF NOT EXISTS seq_inventario_numero_orden;
+
 CREATE TABLE IF NOT EXISTS inventario_conservacion (
     id                      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     inventario_id           bigint NOT NULL REFERENCES inventario(id) ON DELETE CASCADE,

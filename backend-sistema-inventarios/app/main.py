@@ -5,6 +5,8 @@ from app.api.v1.endpoints.cargas_masivas import router as cargas_masivas_router
 from app.api.v1.endpoints.usuarios import router as usuarios_router
 from app.api.v1.endpoints.roles import router as roles_router
 from app.api.v1.endpoints.oficinas import router as oficinas_router
+from app.api.v1.endpoints.catalogos import router as catalogos_router
+from app.api.v1.endpoints.inventarios import router as inventarios_router
 
 
 app = FastAPI(
@@ -29,6 +31,8 @@ app.include_router(cargas_masivas_router)
 app.include_router(usuarios_router)
 app.include_router(roles_router)
 app.include_router(oficinas_router)
+app.include_router(catalogos_router)
+app.include_router(inventarios_router)
 
 
 @app.get("/health", tags=["Health"])

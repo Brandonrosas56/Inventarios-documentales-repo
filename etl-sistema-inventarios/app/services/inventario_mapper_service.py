@@ -23,13 +23,6 @@ def _parsear_fecha(valor):
 
 
 def construir_datos_inventario(db: Session, datos: dict, cache, estado_id: int) -> tuple[dict | None, list[str]]:
-    """
-    Devuelve (datos_listos_para_insertar, errores_bloqueantes).
-
-    'cache' es una instancia de CatalogoCache (se crea UNA VEZ por
-    archivo, no por fila) y 'estado_id' ya viene resuelto de antemano
-    para no consultarlo en cada fila.
-    """
     errores: list[str] = []
 
     oficina = cache.oficina(db, datos.get("oficina_productora"))
